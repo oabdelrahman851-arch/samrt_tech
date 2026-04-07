@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tech — حلول تقنية متقدمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg:#010b08;--s1:#041a12;--s2:rgba(7,48,36,.45);
+  --ac:#00ff9c;--ac2:#00c853;
+  --tx:#eafff5;--mt:#7aaa96;--br:rgba(0,255,156,.1);
+  --f:'Cairo',sans-serif;
+  --r16:1rem;--r24:1.5rem;--r32:2rem;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--bg);color:var(--tx);overflow-x:hidden;line-height:1.7}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--ac);border-radius:2px}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+/* ── BACKGROUNDS ── */
+.bg-mesh{position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 10%,rgba(0,255,156,.08) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 40% at 80% 70%,rgba(0,200,83,.05) 0%,transparent 50%),
+    var(--bg)}
+.bg-grid{position:fixed;inset:0;z-index:-1;
+  background-image:linear-gradient(rgba(0,255,156,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,156,.022) 1px,transparent 1px);
+  background-size:60px 60px;animation:gd 28s linear infinite;pointer-events:none}
+@keyframes gd{to{background-position:60px 60px}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:70px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--br);transition:all .3s}
+header.sc{height:60px;background:rgba(1,11,8,.96)}
+
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900}
+.logo-ic{width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--ac2),var(--ac));
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:#000;
+  box-shadow:0 0 18px rgba(0,255,156,.3)}
+.logo span{color:var(--ac);text-shadow:0 0 12px rgba(0,255,156,.4)}
+
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{color:var(--mt);font-size:14px;font-weight:600;padding:7px 13px;border-radius:8px;transition:all .2s}
+.nav-links a:hover{color:var(--ac);background:rgba(0,255,156,.07)}
+.nav-cta{background:linear-gradient(135deg,var(--ac2),var(--ac))!important;
+  color:#000!important;border-radius:20px!important;padding:8px 20px!important;font-weight:700!important}
+.nav-cta:hover{box-shadow:0 8px 22px rgba(0,255,156,.35)!important;transform:translateY(-1px)}
+
+.lang-btn{background:transparent;border:1px solid var(--ac);color:var(--ac);
+  padding:6px 14px;border-radius:8px;cursor:pointer;font-family:var(--f);
+  font-size:13px;font-weight:700;transition:all .2s}
+.lang-btn:hover{background:var(--ac);color:#000}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--tx);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0;transform:translateX(-8px)}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* Mobile nav drawer */
+.mobile-nav{
+  position:fixed;top:70px;left:0;right:0;z-index:999;
+  background:rgba(4,26,18,.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--br);
+  padding:0;max-height:0;overflow:hidden;transition:all .35s ease}
+.mobile-nav.open{max-height:400px;padding:16px 20px 24px}
+.mobile-nav a,.mobile-nav button{
+  display:block;width:100%;color:var(--mt);font-size:15px;font-weight:600;
+  padding:12px 16px;border-radius:10px;text-align:right;transition:all .2s;
+  background:none;border:none;cursor:pointer;font-family:var(--f)}
+.mobile-nav a:hover,.mobile-nav button:hover{color:var(--ac);background:rgba(0,255,156,.07)}
+.mobile-nav .m-cta{
+  background:linear-gradient(135deg,var(--ac2),var(--ac))!important;
+  color:#000!important;font-weight:700!important;margin-top:8px;border-radius:12px!important;text-align:center}
+[dir="ltr"] .mobile-nav a,[dir="ltr"] .mobile-nav button{text-align:left}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:90px 20px 60px;position:relative;overflow:hidden}
+
+/* Floating particles */
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pt{position:absolute;border-radius:50%;animation:drift linear infinite}
+@keyframes drift{
+  0%{transform:translateY(100vh) rotate(0deg);opacity:0}
+  10%{opacity:.8}90%{opacity:.3}
+  100%{transform:translateY(-120px) rotate(360deg);opacity:0}}
+
+/* Glowing rings */
+.hero-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(0,255,156,.06);animation:spin linear infinite}
+.ring:nth-child(1){width:min(500px,80vw);height:min(500px,80vw);animation-duration:22s}
+.ring:nth-child(2){width:min(700px,110vw);height:min(700px,110vw);animation-duration:34s;animation-direction:reverse;border-color:rgba(0,200,83,.04)}
+.ring:nth-child(3){width:min(900px,140vw);height:min(900px,140vw);animation-duration:48s;border-color:rgba(0,255,156,.03)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.chip{display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(0,255,156,.25);background:rgba(0,255,156,.06);
+  padding:6px 18px;border-radius:50px;font-size:12px;font-weight:700;
+  color:var(--ac);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;
+  animation:fd .8s ease both}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:var(--ac);animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25;transform:scale(.7)}}
+@keyframes fd{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+.hero h1{font-size:clamp(36px,7vw,82px);font-weight:900;line-height:1.15;margin-bottom:20px;animation:fu .9s ease both .15s}
+.hero h1 .gr{display:block;background:linear-gradient(135deg,var(--ac),#fff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+.hero p{font-size:clamp(15px,2vw,19px);color:var(--mt);max-width:600px;margin:0 auto 36px;animation:fu .9s ease both .3s}
+
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fu .9s ease both .45s}
+.btn{display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:12px;font-family:var(--f);font-size:15px;
+  font-weight:700;cursor:pointer;border:none;transition:all .3s;text-decoration:none}
+.btn-p{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#000}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,255,156,.35)}
+.btn-o{background:transparent;color:var(--tx);border:1px solid var(--br)}
+.btn-o:hover{border-color:var(--ac);color:var(--ac);background:rgba(0,255,156,.05);transform:translateY(-3px)}
+
+/* Stats */
+.stats{display:flex;justify-content:center;gap:clamp(20px,5vw,60px);
+  flex-wrap:wrap;margin-top:64px;animation:fu .9s ease both .6s}
+.stat .n{font-size:clamp(30px,5vw,42px);font-weight:900;
+  background:linear-gradient(135deg,var(--ac),var(--tx));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat .l{font-size:13px;color:var(--mt);margin-top:2px}
+
+.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--mt);font-size:11px;animation:bob 2s ease infinite;z-index:2}
+.sc-line{width:1px;height:34px;background:linear-gradient(to bottom,var(--ac),transparent)}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+
+/* ── SECTION COMMONS ── */
+.sec{padding:clamp(60px,10vw,100px) 5%;max-width:1200px;margin:0 auto}
+.sec-full{padding:clamp(60px,10vw,100px) 5%}
+.lbl{display:inline-flex;align-items:center;gap:8px;color:var(--ac);
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.lbl::before{content:"";display:block;width:16px;height:2px;background:var(--ac)}
+h2.st{font-size:clamp(26px,4vw,44px);font-weight:900;line-height:1.25;margin-bottom:12px}
+p.ss{color:var(--mt);font-size:15px;max-width:480px;margin-bottom:48px}
+
+/* Fade in observer */
+.fi{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.fi.v{opacity:1;transform:translateY(0)}
+
+/* ── SERVICES ── */
+.srv-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--br);
+  border:1px solid var(--br);border-radius:24px;overflow:hidden}
+.srv{
+  background:var(--s1);padding:clamp(20px,3vw,32px) clamp(16px,2.5vw,28px);
+  transition:all .35s;cursor:pointer;position:relative;overflow:hidden}
+.srv::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,255,156,.07),transparent);
+  opacity:0;transition:opacity .35s}
+.srv:hover{background:var(--s2)}
+.srv:hover::after{opacity:1}
+.srv:hover .s-ic{transform:scale(1.1) rotate(-8deg)}
+.s-ic{font-size:30px;margin-bottom:16px;display:block;transition:transform .3s;position:relative;z-index:1}
+.srv h3{font-size:clamp(15px,2vw,17px);font-weight:700;margin-bottom:8px;position:relative;z-index:1}
+.srv p{font-size:13px;color:var(--mt);line-height:1.75;position:relative;z-index:1}
+.srv-tag{display:inline-block;margin-top:12px;padding:3px 10px;
+  background:rgba(0,255,156,.08);border:1px solid rgba(0,255,156,.18);
+  border-radius:6px;font-size:11px;color:var(--ac);font-weight:700;position:relative;z-index:1}
+
+/* ── ABOUT ── */
+.about-wr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.vis{position:relative;border-radius:24px;overflow:hidden;
+  aspect-ratio:1;background:var(--s1);border:1px solid var(--br)}
+.vis-in{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 50%,rgba(0,255,156,.06),transparent 70%)}
+.vis-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vr{position:absolute;border-radius:50%;border:1px solid rgba(0,255,156,.1);animation:spin linear infinite}
+.vr:nth-child(1){width:55%;height:55%;animation-duration:16s}
+.vr:nth-child(2){width:73%;height:73%;animation-direction:reverse;animation-duration:24s;border-color:rgba(0,200,83,.07)}
+.vr:nth-child(3){width:92%;height:92%;animation-duration:34s;border-color:rgba(0,255,156,.05)}
+.vdot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac);top:0;left:50%;transform:translate(-50%,-50%)}
+.vis-icon{font-size:clamp(48px,8vw,68px);z-index:1;position:relative;
+  filter:drop-shadow(0 0 22px rgba(0,255,156,.45));animation:fl 4s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.vis-badge{position:absolute;bottom:16px;left:16px;
+  background:rgba(4,26,18,.88);border:1px solid rgba(0,255,156,.22);
+  backdrop-filter:blur(12px);border-radius:14px;padding:10px 14px}
+.vis-badge .bn{font-size:24px;font-weight:900;color:var(--ac)}
+.vis-badge .bl{font-size:11px;color:var(--mt)}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.feat{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--mt);
+  padding:9px 12px;border-radius:10px;border:1px solid var(--br);background:var(--s1);transition:border-color .3s}
+.feat:hover{border-color:rgba(0,255,156,.3)}
+.fck{width:18px;height:18px;border-radius:5px;flex-shrink:0;
+  background:rgba(0,255,156,.1);color:var(--ac);display:flex;align-items:center;justify-content:center;font-size:10px}
+
+/* ── PROJECTS ── */
+.proj-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj{border-radius:20px;overflow:hidden;background:var(--s1);border:1px solid var(--br);transition:all .35s;cursor:pointer}
+.proj:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(0,255,156,.1);border-color:rgba(0,255,156,.28)}
+.proj-img{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pi1{background:linear-gradient(135deg,#06183c,#1a4dbf)}
+.pi2{background:linear-gradient(135deg,#061830,#0060a0)}
+.pi3{background:linear-gradient(135deg,#1a0830,#7c1fc4)}
+.proj-em{font-size:52px;transition:transform .4s;filter:drop-shadow(0 0 14px rgba(255,255,255,.15))}
+.proj:hover .proj-em{transform:scale(1.15) rotate(-6deg)}
+.proj-ov{position:absolute;inset:0;background:rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.proj:hover .proj-ov{opacity:1}
+.ov-btn{padding:9px 22px;background:var(--ac);color:#000;border-radius:50px;font-weight:700;font-size:13px}
+.proj-bd{padding:16px 18px}
+.ptag{font-size:10px;color:var(--ac);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.proj-bd h3{font-size:15px;font-weight:700;margin-bottom:5px}
+.proj-bd p{font-size:12px;color:var(--mt)}
+
+/* ── PROCESS ── */
+.pr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:48px}
+.pr-grid::before{content:"";position:absolute;top:27px;right:12.5%;left:12.5%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,255,156,.25),transparent)}
+.pr{text-align:center;padding:0 12px}
+.pr-num{width:54px;height:54px;border-radius:50%;border:1px solid rgba(0,255,156,.28);
+  background:var(--s2);display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;font-size:18px;font-weight:900;color:var(--ac);position:relative;z-index:1}
+.pr h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.pr p{font-size:12px;color:var(--mt)}
+
+/* ── PRICING ── */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;align-items:start}
+.pc{background:var(--s1);border:1px solid var(--br);border-radius:24px;padding:clamp(24px,3vw,36px);position:relative;transition:all .35s}
+.pc:hover{transform:translateY(-6px);border-color:rgba(0,255,156,.25);box-shadow:0 18px 48px rgba(0,255,156,.08)}
+.pc.pop{border:2px solid var(--ac);background:rgba(0,255,156,.04);transform:scale(1.04)}
+.pc.pop:hover{transform:scale(1.04) translateY(-6px)}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--ac2),var(--ac));color:#000;
+  padding:5px 18px;border-radius:50px;font-size:12px;font-weight:700;white-space:nowrap}
+.pc h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.pc .desc{font-size:13px;color:var(--mt);margin-bottom:20px}
+.pc .amount{font-size:clamp(36px,5vw,48px);font-weight:900;color:var(--ac);line-height:1}
+.pc .amount span{font-size:14px;color:var(--mt);font-weight:400}
+.pc ul{list-style:none;margin:24px 0;display:flex;flex-direction:column;gap:12px}
+.pc ul li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mt)}
+.pc ul li i{color:var(--ac);width:14px;flex-shrink:0}
+.pc ul li.no{color:#4a6a5a}
+.pc ul li.no i{color:#4a6a5a}
+
+/* ── TESTIMONIALS ── */
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.tst{background:var(--s1);border:1px solid var(--br);border-radius:20px;padding:24px;transition:all .3s}
+.tst:hover{border-color:rgba(0,255,156,.25);transform:translateY(-4px)}
+.tst-stars{color:var(--ac);font-size:13px;margin-bottom:12px}
+.tst p{font-size:13px;color:var(--mt);line-height:1.8;margin-bottom:16px}
+.tst-author{display:flex;align-items:center;gap:12px}
+.tst-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--ac2),var(--ac));
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tst-name{font-size:14px;font-weight:700}
+.tst-role{font-size:12px;color:var(--mt)}
+
+/* ── FAQ ── */
+.faq-wr{max-width:780px;margin:0 auto}
+.faq-item{background:var(--s1);margin-bottom:12px;border-radius:16px;overflow:hidden;border:1px solid var(--br);transition:border-color .3s}
+.faq-item.open{border-color:rgba(0,255,156,.25)}
+.faq-q{padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;gap:12px}
+.faq-q i{color:var(--ac);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-q i{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:all .35s ease;color:var(--mt);font-size:14px;line-height:1.8}
+.faq-item.open .faq-a{max-height:300px;padding:0 20px 18px}
+
+/* ── CONTACT ── */
+.ct-wr{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,5vw,56px);align-items:start}
+.ci-list{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.ci{display:flex;align-items:center;gap:14px;padding:14px 16px;
+  background:var(--s1);border:1px solid var(--br);border-radius:14px;transition:border-color .3s}
+.ci:hover{border-color:rgba(0,255,156,.3)}
+.ci-ic{width:42px;height:42px;border-radius:11px;background:rgba(0,255,156,.08);
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;color:var(--ac)}
+.ci-tx strong{display:block;font-size:11px;color:var(--mt);margin-bottom:2px}
+.ci-tx span{font-size:14px;font-weight:600}
+.cf{background:var(--s1);border:1px solid var(--br);border-radius:24px;padding:clamp(24px,4vw,36px)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:12px;font-weight:700;color:var(--mt);margin-bottom:6px}
+.fg input,.fg textarea,.fg select{
+  width:100%;padding:11px 14px;background:rgba(4,26,18,.8);
+  border:1px solid var(--br);border-radius:11px;color:var(--tx);
+  font-family:var(--f);font-size:14px;outline:none;transition:all .3s;resize:vertical}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(0,255,156,.08)}
+.fg input::placeholder,.fg textarea::placeholder{color:#2d5040}
+.fg textarea{min-height:108px}
+.fg select option{background:#041a12}
+.bsub{width:100%;padding:14px;background:linear-gradient(135deg,var(--ac2),var(--ac));
+  color:#000;border:none;border-radius:12px;font-family:var(--f);font-size:16px;
+  font-weight:700;cursor:pointer;transition:all .3s;overflow:hidden;position:relative}
+.bsub:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,255,156,.35)}
+
+/* ── FOOTER ── */
+footer{background:var(--s1);border-top:1px solid var(--br);padding:clamp(40px,8vw,60px) 5% 24px}
+.ft{max-width:1200px;margin:0 auto}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:clamp(24px,4vw,40px);margin-bottom:40px}
+.ft-brand p{color:var(--mt);font-size:13px;margin-top:12px;max-width:260px;line-height:1.8}
+.fc h4{font-size:14px;font-weight:700;margin-bottom:14px}
+.fc a{display:block;color:var(--mt);font-size:13px;margin-bottom:8px;transition:color .2s}
+.fc a:hover{color:var(--ac)}
+.socials{display:flex;gap:10px;margin-top:18px}
+.soc{width:36px;height:36px;border-radius:9px;background:var(--s2);border:1px solid var(--br);
+  display:flex;align-items:center;justify-content:center;color:var(--mt);font-size:14px;transition:all .3s}
+.soc:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-2px)}
+.ft-bot{border-top:1px solid var(--br);padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.ft-bot p{color:var(--mt);font-size:12px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(70px);
+  background:linear-gradient(135deg,var(--ac2),var(--ac));color:#000;
+  padding:12px 26px;border-radius:50px;font-size:14px;font-weight:700;
+  z-index:9999;transition:transform .4s ease;box-shadow:0 10px 34px rgba(0,255,156,.35);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── SECTION DIVIDER ── */
+.div{width:100%;max-width:1200px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent)}
+
+/* ─────────────────────────────────────────
+   LTR (English) overrides
+───────────────────────────────────────── */
+[dir="ltr"] .lbl::before{margin-left:0;margin-right:8px}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE — Tablet (≤900px)
+───────────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .srv-grid{grid-template-columns:1fr 1fr}
+  .about-wr{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .pr-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .pr-grid::before{display:none}
+  .price-grid{grid-template-columns:1fr}
+  .pc.pop{transform:none}
+  .pc.pop:hover{transform:translateY(-6px)}
+  .tst-grid{grid-template-columns:1fr}
+  .ct-wr{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr 1fr}
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE — Mobile (≤600px)
+───────────────────────────────────────── */
+@media(max-width:600px){
+  .srv-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .pr-grid{grid-template-columns:1fr 1fr}
+  .hero-btns{flex-direction:column;width:100%;max-width:300px}
+  .btn{width:100%;justify-content:center}
+  .stats{gap:16px}
+  .ft-top{grid-template-columns:1fr}
+  .proj-hd{flex-direction:column;align-items:flex-start}
+  .feats{grid-template-columns:1fr}
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE — Very small (≤380px)
+───────────────────────────────────────── */
+@media(max-width:380px){
+  header{padding:0 16px}
+  .sec{padding:48px 16px}
+  .pr-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+}
+/* ── LIGHT MODE COLORS ── */
+body.light-mode {
+  --bg: #f0f4f2;        /* خلفية فاتحة مريحة */
+  --s1: #ffffff;        /* لون الكروت أبيض */
+  --s2: #e2e8e5;        /* لون التفاعل رمادي مخضر فاتح */
+  --tx: #051a14;        /* لون الخط غامق جداً */
+  --mt: #507064;        /* لون الخط الفرعي */
+  --br: rgba(0, 0, 0, 0.08); /* حدود واضحة في النور */
+}
+
+/* تعديلات خاصة بالوضع الفاتح لضمان الرؤية */
+body.light-mode .bg-grid { opacity: 0.4; }
+body.light-mode header.sc { background: rgba(240, 244, 242, 0.95); }
+body.light-mode .srv:hover, body.light-mode .pc:hover, body.light-mode .tst:hover { 
+  background: var(--s1); 
+  box-shadow: 0 15px 35px rgba(0,0,0,0.05); 
+}
+body.light-mode .fg input, body.light-mode .fg textarea, body.light-mode .fg select {
+  background: #fff;
+  color: #000;
+}
+
+/* تنسيق زرار تبديل الوضع */
+.theme-toggle {
+  background: var(--s2);
+  border: 1px solid var(--br);
+  color: var(--ac);
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: 0.3s;
+}
+.theme-toggle:hover { transform: scale(1.1); background: var(--br); }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+
+<!-- ═══ HEADER ═══ -->
+<header id="hdr">
+  <a href="#" class="logo">
+    <div class="logo-ic"><i class="fas fa-bolt"></i></div>
+    Tech<span>Smart</span>
+  </a>
+
+  <div class="nav-links">
+  <a href="#services" data-key="n1">الخدمات</a>
+  <a href="#about"    data-key="n2">عنّا</a>
+  <a href="#projects" data-key="n3">الأعمال</a>
+  <a href="#pricing"  data-key="n4">الأسعار</a>
+  <a href="#faq"      data-key="n5">الأسئلة</a>
+  
+  <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+    <i class="fas fa-sun"></i>
+  </button>
+
+  <select class="lang-btn" onchange="changeLang(this.value)" id="langSelect">
+    <option value="ar">AR</option>
+    <option value="en">EN</option>
+    <option value="fr">FR</option>
+  </select>
+
+  <a href="#contact" class="nav-cta" data-key="ncta">ابدأ مشروعك</a>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtnM" style="display:none">EN</button>
+    <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<nav class="mobile-nav" id="mNav">
+  <a href="#services" data-key="n1" onclick="closeMenu()">الخدمات</a>
+  <a href="#about"    data-key="n2" onclick="closeMenu()">عنّا</a>
+  <a href="#projects" data-key="n3" onclick="closeMenu()">الأعمال</a>
+  <a href="#pricing"  data-key="n4" onclick="closeMenu()">الأسعار</a>
+  <a href="#faq"      data-key="n5" onclick="closeMenu()">الأسئلة الشائعة</a>
+  <a href="#contact" class="m-cta" data-key="ncta" onclick="closeMenu()">ابدأ مشروعك</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+  <div class="particles" id="ptcl"></div>
+
+  <div>
+    <div class="chip"><div class="chip-dot"></div><span data-key="h_chip">شركة تقنية رائدة · الإسكندرية</span></div>
+    <h1><span data-key="h_t1">نصنع تجارب رقمية</span><span class="gr" data-key="h_t2">تسبق طموحاتك</span></h1>
+    <p data-key="h_desc">من الفكرة إلى المنتج — نبني تطبيقات وأنظمة ذكية تحل مشكلات حقيقية وتصنع أثراً حقيقياً في السوق</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-p" data-key="h_b1"><i class="fas fa-rocket"></i> <span>ابدأ مشروعك</span></a>
+      <a href="#projects" class="btn btn-o" data-key="h_b2"><span>أعمالنا</span> <i class="fas fa-arrow-left"></i></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" data-target="200">0</div><div class="l" data-key="s1">مشروع منجز</div></div>
+      <div class="stat"><div class="n" data-target="98">0</div><div class="l" data-key="s2">% رضا العملاء</div></div>
+      <div class="stat"><div class="n" data-target="7">0</div><div class="l" data-key="s3">سنوات خبرة</div></div>
+      <div class="stat"><div class="n" data-target="35">0</div><div class="l" data-key="s4">خبير متخصص</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="sc-line"></div><span data-key="scroll">اسحب لأسفل</span></div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services" class="sec">
+  <div style="text-align:center" class="fi">
+    <div class="lbl" style="justify-content:center" data-key="sv_lbl">خدماتنا</div>
+    <h2 class="st" data-key="sv_t">ما الذي نبنيه لك؟</h2>
+    <p class="ss" style="margin:0 auto 48px" data-key="sv_d">نحول الأفكار إلى منتجات رقمية ناجحة — سريعة، قابلة للتوسع، وجميلة التصميم</p>
+  </div>
+  <div class="srv-grid fi">
+    <div class="srv"><span class="s-ic">💻</span><h3 data-key="sv1h">تطوير الويب</h3><p data-key="sv1p">مواقع وتطبيقات ويب عالية الأداء باستخدام React وNext.js وNode.js</p><span class="srv-tag">Web Development</span></div>
+    <div class="srv"><span class="s-ic">📱</span><h3 data-key="sv2h">تطبيقات الجوال</h3><p data-key="sv2p">تطبيقات iOS وAndroid بتجربة مستخدم سلسة باستخدام Flutter وReact Native</p><span class="srv-tag">Mobile Apps</span></div>
+    <div class="srv"><span class="s-ic">🤖</span><h3 data-key="sv3h">الذكاء الاصطناعي</h3><p data-key="sv3p">دمج نماذج LLM وComputer Vision وأتمتة العمليات الذكية في مشاريعك</p><span class="srv-tag">AI & ML</span></div>
+    <div class="srv"><span class="s-ic">☁️</span><h3 data-key="sv4h">البنية السحابية</h3><p data-key="sv4p">AWS وGCP وAzure — بنية تحتية قابلة للتوسع وآمنة بنسبة 99.9% Uptime</p><span class="srv-tag">Cloud & DevOps</span></div>
+    <div class="srv"><span class="s-ic">🎨</span><h3 data-key="sv5h">تصميم UI/UX</h3><p data-key="sv5p">تصاميم Figma احترافية وأنظمة تصميم متكاملة تعكس هوية العلامة التجارية</p><span class="srv-tag">Design Systems</span></div>
+    <div class="srv"><span class="s-ic">🔐</span><h3 data-key="sv6h">الأمن السيبراني</h3><p data-key="sv6p">اختبار اختراق، مراجعة كود، وحماية البيانات وفق أعلى المعايير الدولية</p><span class="srv-tag">Cybersecurity</span></div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" class="sec">
+  <div class="about-wr">
+    <div class="vis fi">
+      <div class="vis-in">
+        <div class="vis-rings"><div class="vr"><div class="vdot"></div></div><div class="vr"></div><div class="vr"></div></div>
+        <span class="vis-icon">⚡</span>
+      </div>
+      <div class="vis-badge"><div class="bn">+200</div><div class="bl" data-key="ab_badge">مشروع ناجح</div></div>
+    </div>
+    <div class="fi">
+      <div class="lbl" data-key="ab_lbl">من نحن</div>
+      <h2 class="st" data-key="ab_t">نحوّل رؤيتك إلى<br>منتج يغير السوق</h2>
+      <p style="color:var(--mt);font-size:15px;line-height:1.8;margin-bottom:12px" data-key="ab_p1">
+        Smart Tech شركة تقنية متخصصة تأسست عام 2018 في الإسكندرية. نجمع بين هندسة البرمجيات العالية والإبداع في التصميم لبناء منتجات رقمية تتفوق على المنافسين.
+      </p>
+      <p style="color:var(--mt);font-size:15px;line-height:1.8;margin-bottom:24px" data-key="ab_p2">
+        عملنا مع شركات ناشئة وعلامات عالمية في 12 دولة — من التخطيط إلى الإطلاق وما بعده.
+      </p>
+      <div class="feats">
+        <div class="feat"><div class="fck">✓</div><span data-key="f1">فريق خبير متخصص</span></div>
+        <div class="feat"><div class="fck">✓</div><span data-key="f2">دعم فني 24/7</span></div>
+        <div class="feat"><div class="fck">✓</div><span data-key="f3">تسليم في الموعد</span></div>
+        <div class="feat"><div class="fck">✓</div><span data-key="f4">ضمان الجودة 100%</span></div>
+        <div class="feat"><div class="fck">✓</div><span data-key="f5">تقنيات حديثة</span></div>
+        <div class="feat"><div class="fck">✓</div><span data-key="f6">أسعار شفافة</span></div>
+      </div>
+      <div style="margin-top:28px"><a href="#contact" class="btn btn-p" data-key="ab_btn"><i class="fas fa-arrow-left"></i> <span>ابدأ مشروعك الآن</span></a></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects" class="sec">
+  <div class="proj-hd fi">
+    <div><div class="lbl" data-key="pr_lbl">أعمالنا</div><h2 class="st" data-key="pr_t">منتجات تتحدث عنّا</h2></div>
+    <a href="#contact" class="btn btn-o" data-key="pr_all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+  </div>
+  <div class="proj-grid">
+    <div class="proj fi">
+      <div class="proj-img pi1"><span class="proj-em">🛒</span><div class="proj-ov"><div class="ov-btn" data-key="view_p">عرض المشروع</div></div></div>
+      <div class="proj-bd"><div class="ptag">E-Commerce</div><h3 data-key="p1h">Souqly — منصة تسوق ذكية</h3><p data-key="p1p">تجربة شراء مخصصة بالذكاء الاصطناعي · 500K مستخدم نشط</p></div>
+    </div>
+    <div class="proj fi">
+      <div class="proj-img pi2"><span class="proj-em">📊</span><div class="proj-ov"><div class="ov-btn" data-key="view_p">عرض المشروع</div></div></div>
+      <div class="proj-bd"><div class="ptag">SaaS Analytics</div><h3 data-key="p2h">DataPulse — لوحة تحليلات</h3><p data-key="p2p">تقارير لحظية وتوقعات AI · تكامل مع 30+ أداة</p></div>
+    </div>
+    <div class="proj fi">
+      <div class="proj-img pi3"><span class="proj-em">🎓</span><div class="proj-ov"><div class="ov-btn" data-key="view_p">عرض المشروع</div></div></div>
+      <div class="proj-bd"><div class="ptag">EdTech</div><h3 data-key="p3h">LearnX — منصة تعليمية</h3><p data-key="p3p">بيئة تعلم تكيفية بالذكاء الاصطناعي · 80K طالب مسجّل</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process" class="sec">
+  <div style="text-align:center" class="fi">
+    <div class="lbl" style="justify-content:center" data-key="pc_lbl">آلية العمل</div>
+    <h2 class="st" data-key="pc_t">من الفكرة إلى الإطلاق</h2>
+    <p class="ss" style="margin:0 auto" data-key="pc_d">4 مراحل واضحة، نتيجة مضمونة دائماً</p>
+  </div>
+  <div class="pr-grid fi">
+    <div class="pr"><div class="pr-num">01</div><h3 data-key="pc1h">الاكتشاف</h3><p data-key="pc1p">نحلل احتياجاتك ونضع خارطة طريق دقيقة</p></div>
+    <div class="pr"><div class="pr-num">02</div><h3 data-key="pc2h">التصميم</h3><p data-key="pc2p">نماذج أولية تفاعلية وتصميم UI/UX معتمد منك</p></div>
+    <div class="pr"><div class="pr-num">03</div><h3 data-key="pc3h">التطوير</h3><p data-key="pc3p">كود نظيف، تحديثات أسبوعية، مراجعات مستمرة</p></div>
+    <div class="pr"><div class="pr-num">04</div><h3 data-key="pc4h">الإطلاق</h3><p data-key="pc4p">اختبار شامل، نشر آمن، ودعم ما بعد الإطلاق</p></div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing" class="sec">
+  <div style="text-align:center" class="fi">
+    <div class="lbl" style="justify-content:center" data-key="pi_lbl">الأسعار</div>
+    <h2 class="st" data-key="pi_t">خطط تناسب جميع الأحجام</h2>
+    <p class="ss" style="margin:0 auto" data-key="pi_d">اختر الخطة المناسبة لمشروعك — بدون رسوم خفية</p>
+  </div>
+  <div class="price-grid fi">
+    <!-- Starter -->
+    <div class="pc">
+      <h3 data-key="pl1n">الأساسية</h3>
+      <p class="desc" data-key="pl1d">للمشاريع الصغيرة والأفكار الجديدة</p>
+      <div class="amount">$299<span data-key="mo">/شهرياً</span></div>
+      <ul>
+        <li><i class="fas fa-check"></i><span data-key="l1_1">تطبيق موبايل واحد</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l1_2">استضافة سحابية مجانية</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l1_3">دعم فني 5 أيام/أسبوع</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l1_4">تقرير أداء شهري</span></li>
+        <li class="no"><i class="fas fa-times"></i><span data-key="l1_5">حلول AI مدمجة</span></li>
+        <li class="no"><i class="fas fa-times"></i><span data-key="l1_6">مدير مشروع مخصص</span></li>
+      </ul>
+      <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" data-key="sub">اشترك الآن</a>
+    </div>
+    <!-- Pro -->
+    <div class="pc pop">
+      <div class="popular-badge" data-key="popl">الأكثر طلباً ⭐</div>
+      <h3 data-key="pl2n">الاحترافية</h3>
+      <p class="desc" data-key="pl2d">للشركات الناشئة والمشاريع المتوسطة</p>
+      <div class="amount">$799<span data-key="mo">/شهرياً</span></div>
+      <ul>
+        <li><i class="fas fa-check"></i><span data-key="l2_1">3 تطبيقات (موبايل + ويب)</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l2_2">استضافة سحابية متقدمة</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l2_3">دعم فني 24/7</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l2_4">تقارير أداء أسبوعية</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l2_5">حلول AI مدمجة</span></li>
+        <li class="no"><i class="fas fa-times"></i><span data-key="l2_6">مدير مشروع مخصص</span></li>
+      </ul>
+      <a href="#contact" class="btn btn-p" style="width:100%;justify-content:center" data-key="sub">اشترك الآن</a>
+    </div>
+    <!-- Enterprise -->
+    <div class="pc">
+      <h3 data-key="pl3n">المؤسسية</h3>
+      <p class="desc" data-key="pl3d">للشركات الكبيرة والمشاريع الضخمة</p>
+      <div class="amount" style="font-size:32px;padding-top:8px" data-key="custom">تسعير مخصص</div>
+      <ul>
+        <li><i class="fas fa-check"></i><span data-key="l3_1">تطبيقات غير محدودة</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l3_2">بنية سحابية مخصصة</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l3_3">دعم فني 24/7 مخصص</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l3_4">لوحة تحليلات متقدمة</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l3_5">حلول AI وML مخصصة</span></li>
+        <li><i class="fas fa-check"></i><span data-key="l3_6">مدير مشروع مخصص</span></li>
+      </ul>
+      <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" data-key="contact_us">تواصل معنا</a>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials" class="sec">
+  <div style="text-align:center" class="fi">
+    <div class="lbl" style="justify-content:center" data-key="ts_lbl">آراء العملاء</div>
+    <h2 class="st" data-key="ts_t">ماذا يقول عملاؤنا؟</h2>
+  </div>
+  <div class="tst-grid fi">
+    <div class="tst">
+      <div class="tst-stars">★★★★★</div>
+      <p data-key="t1p">"Smart Tech غيّرت طريقة عمل شركتنا بالكامل. التطبيق الذي بنوه لنا زاد مبيعاتنا بنسبة 340% في 6 أشهر فقط."</p>
+      <div class="tst-author"><div class="tst-av">👔</div><div><div class="tst-name" data-key="t1n">أحمد محمود</div><div class="tst-role" data-key="t1r">مؤسس Souqly</div></div></div>
+    </div>
+    <div class="tst">
+      <div class="tst-stars">★★★★★</div>
+      <p data-key="t2p">"فريق احترافي جداً، التزموا بالمواعيد وتجاوزوا توقعاتنا. منصة DataPulse أصبحت أساس قراراتنا التشغيلية."</p>
+      <div class="tst-author"><div class="tst-av">👩‍💼</div><div><div class="tst-name" data-key="t2n">سارة الأحمدي</div><div class="tst-role" data-key="t2r">CEO - TechFlow</div></div></div>
+    </div>
+    <div class="tst">
+      <div class="tst-stars">★★★★★</div>
+      <p data-key="t3p">"أفضل استثمار تقني قمنا به. حلول الذكاء الاصطناعي وفّرت لنا 60% من وقت الفريق."</p>
+      <div class="tst-author"><div class="tst-av">🎓</div><div><div class="tst-name" data-key="t3n">خالد السعيد</div><div class="tst-role" data-key="t3r">مدير LearnX</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq" class="sec">
+  <div style="text-align:center;margin-bottom:40px" class="fi">
+    <div class="lbl" style="justify-content:center" data-key="fq_lbl">الأسئلة الشائعة</div>
+    <h2 class="st" data-key="fq_t">لديك سؤال؟</h2>
+  </div>
+  <div class="faq-wr fi">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span data-key="q1">ما هي مدة تنفيذ المشاريع؟</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a"><span data-key="a1">تتراوح مدة التنفيذ بين 4 أسابيع للمشاريع الصغيرة و6 أشهر للمشاريع الكبيرة. نحدد الجدول الزمني الدقيق في جلسة الاكتشاف الأولى.</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span data-key="q2">هل تقدمون ضماناً على المنتجات؟</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a"><span data-key="a2">نعم، نقدم ضماناً مجانياً لمدة 6 أشهر بعد الإطلاق يشمل إصلاح الأخطاء والتحديثات الأمنية.</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span data-key="q3">هل تعملون مع العملاء خارج مصر؟</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a"><span data-key="a3">بالطبع! عملنا مع عملاء من 12 دولة. نقدم خدماتنا عن بُعد بكفاءة كاملة مع اجتماعات منتظمة عبر Zoom.</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span data-key="q4">ما هي طرق الدفع المتاحة؟</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a"><span data-key="a4">نقبل التحويل البنكي، بطاقات الائتمان، PayPal، وحساب Vodafone Cash محلياً. الدفع يكون على مراحل مرتبطة بإنجازات المشروع.</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span data-key="q5">هل يمكنني الاطلاع على تقدم مشروعي؟</span><i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a"><span data-key="a5">نعم، نوفر لوحة تحكم خاصة لكل عميل تعرض تقدم المشروع، المهام المكتملة، والمواعيد القادمة بشكل لحظي.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="sec">
+  <div style="text-align:center;margin-bottom:48px" class="fi">
+    <div class="lbl" style="justify-content:center" data-key="ct_lbl">تواصل معنا</div>
+    <h2 class="st" data-key="ct_t">لنبني شيئاً رائعاً معاً</h2>
+    <p class="ss" style="margin:0 auto" data-key="ct_d">لديك فكرة أو مشروع؟ نحن مستعدون للاستماع والبناء</p>
+  </div>
+  <div class="ct-wr fi">
+    <div>
+      <div class="ci-list">
+        <div class="ci"><div class="ci-ic"><i class="fas fa-phone"></i></div><div class="ci-tx"><strong data-key="c_phone">هاتف</strong><span dir="ltr">+20 128 559 0979</span></div></div>
+        <div class="ci"><div class="ci-ic"><i class="fas fa-envelope"></i></div><div class="ci-tx"><strong data-key="c_email">البريد الإلكتروني</strong><span>oabdelrahman851@gmail.com</span></div></div>
+        <div class="ci"><div class="ci-ic"><i class="fas fa-map-marker-alt"></i></div><div class="ci-tx"><strong data-key="c_loc">الموقع</strong><span data-key="c_loc_v">الإبراهيمية، الإسكندرية، مصر</span></div></div>
+        <div class="ci"><div class="ci-ic"><i class="fas fa-clock"></i></div><div class="ci-tx"><strong data-key="c_hrs">ساعات العمل</strong><span data-key="c_hrs_v">الأحد – الخميس، 9ص – 6م</span></div></div>
+      </div>
+    </div>
+    <div class="cf">
+      <div class="fr">
+        <div class="fg"><label data-key="fl_name">الاسم الكامل</label><input type="text" id="f_name" placeholder="محمد أحمد"></div>
+        <div class="fg"><label data-key="fl_email">البريد الإلكتروني</label><input type="email" id="f_email" placeholder="name@email.com"></div>
+      </div>
+      <div class="fg">
+        <label data-key="fl_phone">رقم الهاتف</label>
+        <input type="tel" id="f_phone" placeholder="+20 1XX XXX XXXX">
+      </div>
+      <div class="fg">
+        <label data-key="fl_srv">الخدمة المطلوبة</label>
+        <select id="f_srv">
+          <option value="" data-key="opt0">اختر الخدمة...</option>
+          <option data-key="opt1">تطوير موقع إلكتروني</option>
+          <option data-key="opt2">تطبيق جوال (iOS / Android)</option>
+          <option data-key="opt3">حلول الذكاء الاصطناعي</option>
+          <option data-key="opt4">تصميم UI/UX</option>
+          <option data-key="opt5">البنية السحابية</option>
+          <option data-key="opt6">الأمن السيبراني</option>
+          <option data-key="opt7">أخرى</option>
+        </select>
+      </div>
+      <div class="fg"><label data-key="fl_msg">رسالتك</label><textarea id="f_msg" placeholder="أخبرنا عن مشروعك، الميزانية، والجدول الزمني..."></textarea></div>
+      <button class="bsub" onclick="sendForm()"><span data-key="send_btn">إرسال الرسالة 🚀</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="#" class="logo"><div class="logo-ic"><i class="fas fa-bolt"></i></div>Tech<span>Smart</span></a>
+        <p data-key="ft_desc">نبني منتجات رقمية تحل مشكلات حقيقية وتصنع أثراً دائماً في السوق.</p>
+        <div class="socials">
+          <a href="#" class="soc"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="soc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="soc"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="soc"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="fc"><h4 data-key="ft1h">الخدمات</h4>
+        <a href="#" data-key="sv1h">تطوير الويب</a>
+        <a href="#" data-key="sv2h">تطبيقات الجوال</a>
+        <a href="#" data-key="sv3h">الذكاء الاصطناعي</a>
+        <a href="#" data-key="sv6h">الأمن السيبراني</a>
+      </div>
+      <div class="fc"><h4 data-key="ft2h">الشركة</h4>
+        <a href="#about" data-key="n2">من نحن</a>
+        <a href="#projects" data-key="n3">أعمالنا</a>
+        <a href="#" data-key="blog">المدونة</a>
+        <a href="#" data-key="jobs">الوظائف</a>
+      </div>
+      <div class="fc"><h4 data-key="ft3h">الدعم</h4>
+        <a href="#contact" data-key="ct_lbl">تواصل معنا</a>
+        <a href="#faq" data-key="fq_lbl">الأسئلة الشائعة</a>
+        <a href="#" data-key="priv">سياسة الخصوصية</a>
+        <a href="#" data-key="terms">الشروط والأحكام</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <p data-key="ft_copy">© 2026 Smart Tech. جميع الحقوق محفوظة.</p>
+      <p style="color:var(--ac);font-weight:700" data-key="ft_made">صُنع بـ ❤️ في الإسكندرية</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════ SCRIPTS ══════════════════ -->
+<script>
+// ── Translations ──────────────────────────────────────────────
+const T={
+  fr: {
+    n1:"Services", n2:"À propos", n3:"Travaux", n4:"Prix", n5:"FAQ", ncta:"Démarrer",
+    h_chip:"Entreprise Tech · Alexandrie", h_t1:"Nous créons des", h_t2:"expériences futures",
+    h_desc:"De l'idée au produit — nous construisons des applications intelligentes.",
+    h_b1:"Démarrer", h_b2:"Nos travaux", send_btn:"Envoyer 🚀",
+    toast_ok:"✅ Message envoyé!", toast_err:"⚠️ Veuillez remplir le nom et l'email"
+  },  
+  ar:{
+    n1:"الخدمات",n2:"عنّا",n3:"الأعمال",n4:"الأسعار",n5:"الأسئلة", ncta:"ابدأ مشروعك",
+    h_chip:"شركة تقنية رائدة · الإسكندرية", h_t1:"نصنع تجارب رقمية",h_t2:"تسبق طموحاتك",
+    h_desc:"من الفكرة إلى المنتج — نبني تطبيقات وأنظمة ذكية تحل مشكلات حقيقية وتصنع أثراً حقيقياً في السوق",
+    h_b1:"ابدأ مشروعك",h_b2:"أعمالنا",
+    s1:"مشروع منجز",s2:"% رضا العملاء",s3:"سنوات خبرة",s4:"خبير متخصص",
+    scroll:"اسحب لأسفل",
+    sv_lbl:"خدماتنا",sv_t:"ما الذي نبنيه لك؟",sv_d:"نحول الأفكار إلى منتجات رقمية ناجحة — سريعة، قابلة للتوسع، وجميلة التصميم",
+    sv1h:"تطوير الويب",sv1p:"مواقع وتطبيقات ويب عالية الأداء باستخدام React وNext.js وNode.js",
+    sv2h:"تطبيقات الجوال",sv2p:"تطبيقات iOS وAndroid بتجربة مستخدم سلسة باستخدام Flutter وReact Native",
+    sv3h:"الذكاء الاصطناعي",sv3p:"دمج نماذج LLM وComputer Vision وأتمتة العمليات الذكية في مشاريعك",
+    sv4h:"البنية السحابية",sv4p:"AWS وGCP وAzure — بنية تحتية قابلة للتوسع وآمنة بنسبة 99.9% Uptime",
+    sv5h:"تصميم UI/UX",sv5p:"تصاميم Figma احترافية وأنظمة تصميم متكاملة تعكس هوية العلامة التجارية",
+    sv6h:"الأمن السيبراني",sv6p:"اختبار اختراق، مراجعة كود، وحماية البيانات وفق أعلى المعايير الدولية",
+    ab_lbl:"من نحن",ab_t:"نحوّل رؤيتك إلى\nمنتج يغير السوق",ab_badge:"مشروع ناجح",
+    ab_p1:"SmartTech شركة تقنية متخصصة تأسست عام 2018 في الإسكندرية. نجمع بين هندسة البرمجيات العالية والإبداع في التصميم لبناء منتجات رقمية تتفوق على المنافسين.",
+    ab_p2:"عملنا مع شركات ناشئة وعلامات عالمية في 12 دولة — من التخطيط إلى الإطلاق وما بعده.",
+    f1:"فريق خبير متخصص",f2:"دعم فني 24/7",f3:"تسليم في الموعد",f4:"ضمان الجودة 100%",f5:"تقنيات حديثة",f6:"أسعار شفافة",
+    ab_btn:"ابدأ مشروعك الآن",
+    pr_lbl:"أعمالنا",pr_t:"منتجات تتحدث عنّا",pr_all:"عرض الكل", view_p:"عرض المشروع",
+    p1h:"Souqly — منصة تسوق ذكية",p1p:"تجربة شراء مخصصة بالذكاء الاصطناعي · 500K مستخدم نشط",
+    p2h:"DataPulse — لوحة تحليلات",p2p:"تقارير لحظية وتوقعات AI · تكامل مع 30+ أداة",
+    p3h:"LearnX — منصة تعليمية",p3p:"بيئة تعلم تكيفية بالذكاء الاصطناعي · 80K طالب مسجّل",
+    pc_lbl:"آلية العمل",pc_t:"من الفكرة إلى الإطلاق",pc_d:"4 مراحل واضحة، نتيجة مضمونة دائماً",
+    pc1h:"الاكتشاف",pc1p:"نحلل احتياجاتك ونضع خارطة طريق دقيقة",
+    pc2h:"التصميم",pc2p:"نماذج أولية تفاعلية وتصميم UI/UX معتمد منك",
+    pc3h:"التطوير",pc3p:"كود نظيف، تحديثات أسبوعية، مراجعات مستمرة",
+    pc4h:"الإطلاق",pc4p:"اختبار شامل، نشر آمن، ودعم ما بعد الإطلاق",
+    pi_lbl:"الأسعار",pi_t:"خطط تناسب جميع الأحجام",pi_d:"اختر الخطة المناسبة لمشروعك — بدون رسوم خفية",
+    pl1n:"الأساسية",pl1d:"للمشاريع الصغيرة والأفكار الجديدة",mo:"/شهرياً",
+    l1_1:"تطبيق موبايل واحد",l1_2:"استضافة سحابية مجانية",l1_3:"دعم فني 5 أيام/أسبوع",l1_4:"تقرير أداء شهري",l1_5:"حلول AI مدمجة",l1_6:"مدير مشروع مخصص",
+    pl2n:"الاحترافية",pl2d:"للشركات الناشئة والمشاريع المتوسطة",popl:"الأكثر طلباً ⭐",
+    l2_1:"3 تطبيقات (موبايل + ويب)",l2_2:"استضافة سحابية متقدمة",l2_3:"دعم فني 24/7",l2_4:"تقارير أداء أسبوعية",l2_5:"حلول AI مدمجة",l2_6:"مدير مشروع مخصص",
+    pl3n:"المؤسسية",pl3d:"للشركات الكبيرة والمشاريع الضخمة",custom:"تسعير مخصص",
+    l3_1:"تطبيقات غير محدودة",l3_2:"بنية سحابية مخصصة",l3_3:"دعم فني 24/7 مخصص",l3_4:"لوحة تحليلات متقدمة",l3_5:"حلول AI وML مخصصة",l3_6:"مدير مشروع مخصص",
+    sub:"اشترك الآن",contact_us:"تواصل معنا",
+    ts_lbl:"آراء العملاء",ts_t:"ماذا يقول عملاؤنا؟",
+    t1p:'"Smart Tech غيّرت طريقة عمل شركتنا بالكامل. التطبيق الذي بنوه لنا زاد مبيعاتنا بنسبة 340% في 6 أشهر فقط."',
+    t1n:"أحمد محمود",t1r:"مؤسس Souqly",
+    t2p:'"فريق احترافي جداً، التزموا بالمواعيد وتجاوزوا توقعاتنا. منصة DataPulse أصبحت أساس قراراتنا التشغيلية."',
+    t2n:"سارة الأحمدي",t2r:"CEO - TechFlow",
+    t3p:'"أفضل استثمار تقني قمنا به. حلول الذكاء الاصطناعي وفّرت لنا 60% من وقت الفريق."',
+    t3n:"خالد السعيد",t3r:"مدير LearnX",
+    fq_lbl:"الأسئلة الشائعة",fq_t:"لديك سؤال؟",
+    q1:"ما هي مدة تنفيذ المشاريع؟",a1:"تتراوح مدة التنفيذ بين 4 أسابيع للمشاريع الصغيرة و6 أشهر للمشاريع الكبيرة. نحدد الجدول الزمني الدقيق في جلسة الاكتشاف الأولى.",
+    q2:"هل تقدمون ضماناً على المنتجات؟",a2:"نعم، نقدم ضماناً مجانياً لمدة 6 أشهر بعد الإطلاق يشمل إصلاح الأخطاء والتحديثات الأمنية.",
+    q3:"هل تعملون مع العملاء خارج مصر؟",a3:"بالطبع! عملنا مع عملاء من 12 دولة. نقدم خدماتنا عن بُعد بكفاءة كاملة مع اجتماعات منتظمة عبر Zoom.",
+    q4:"ما هي طرق الدفع المتاحة؟",a4:"نقبل التحويل البنكي، بطاقات الائتمان، PayPal، وحساب Vodafone Cash محلياً. الدفع يكون على مراحل مرتبطة بإنجازات المشروع.",
+    q5:"هل يمكنني الاطلاع على تقدم مشروعي؟",a5:"نعم، نوفر لوحة تحكم خاصة لكل عميل تعرض تقدم المشروع، المهام المكتملة، والمواعيد القادمة بشكل لحظي.",
+    ct_lbl:"تواصل معنا",ct_t:"لنبني شيئاً رائعاً معاً",ct_d:"لديك فكرة أو مشروع؟ نحن مستعدون للاستماع والبناء",
+    c_phone:"هاتف",c_email:"البريد الإلكتروني",c_loc:"الموقع",c_loc_v:"الإبراهيمية، الإسكندرية، مصر",c_hrs:"ساعات العمل",c_hrs_v:"الأحد – الخميس، 9ص – 6م",
+    fl_name:"الاسم الكامل",fl_email:"البريد الإلكتروني",fl_phone:"رقم الهاتف",fl_srv:"الخدمة المطلوبة",fl_msg:"رسالتك",
+    opt0:"اختر الخدمة...",opt1:"تطوير موقع إلكتروني",opt2:"تطبيق جوال (iOS / Android)",
+    opt3:"حلول الذكاء الاصطناعي",opt4:"تصميم UI/UX",opt5:"البنية السحابية",opt6:"الأمن السيبراني",opt7:"أخرى",
+    send_btn:"إرسال الرسالة 🚀",
+    ft_desc:"نبني منتجات رقمية تحل مشكلات حقيقية وتصنع أثراً دائماً في السوق.",
+    ft1h:"الخدمات",ft2h:"الشركة",ft3h:"الدعم",
+    blog:"المدونة",jobs:"الوظائف",priv:"سياسة الخصوصية",terms:"الشروط والأحكام",
+    ft_copy:"© 2026 Smart Tech. جميع الحقوق محفوظة.",ft_made:"صُنع بـ ❤️ في الإسكندرية",
+    toast_ok:"✅ تم إرسال رسالتك! سنتواصل خلال 24 ساعة",toast_err:"⚠️ الرجاء ملء الاسم والبريد الإلكتروني"
+  },
+  en:{
+    n1:"Services",n2:"About",n3:"Work",n4:"Pricing",n5:"FAQ", ncta:"Start Project",
+    h_chip:"Leading Tech Company · Alexandria", h_t1:"We Build Digital Experiences",h_t2:"Beyond Your Ambitions",
+    h_desc:"From idea to product — we build intelligent apps and systems that solve real problems and create real impact in the market.",
+    h_b1:"Start Your Project",h_b2:"Our Work",
+    s1:"Projects Done",s2:"% Client Satisfaction",s3:"Years Experience",s4:"Expert Team",
+    scroll:"Scroll Down",
+    sv_lbl:"Services",sv_t:"What Do We Build For You?",sv_d:"We turn ideas into successful digital products — fast, scalable, and beautifully designed.",
+    sv1h:"Web Development",sv1p:"High-performance websites and web apps using React, Next.js and Node.js",
+    sv2h:"Mobile Apps",sv2p:"iOS & Android apps with seamless UX using Flutter and React Native",
+    sv3h:"Artificial Intelligence",sv3p:"Integrating LLMs, Computer Vision, and intelligent process automation",
+    sv4h:"Cloud Infrastructure",sv4p:"AWS, GCP and Azure — scalable, secure infrastructure with 99.9% uptime",
+    sv5h:"UI/UX Design",sv5p:"Professional Figma designs and complete design systems that reflect your brand",
+    sv6h:"Cybersecurity",sv6p:"Penetration testing, code review, and data protection to the highest standards",
+    ab_lbl:"About Us",ab_t:"We Turn Your Vision Into\na Market-Changing Product",ab_badge:"Successful Projects",
+    ab_p1:"Smart Tech is a specialized tech company founded in 2018 in Alexandria. We combine top-tier software engineering with design creativity to build digital products that outperform the competition.",
+    ab_p2:"We've worked with startups and global brands across 12 countries — from planning to launch and beyond.",
+    f1:"Expert Specialized Team",f2:"24/7 Technical Support",f3:"On-Time Delivery",f4:"100% Quality Guarantee",f5:"Modern Technologies",f6:"Transparent Pricing",
+    ab_btn:"Start Your Project Now",
+    pr_lbl:"Our Work",pr_t:"Products That Speak For Us",pr_all:"View All", view_p:"View Project",
+    p1h:"Souqly — Smart Shopping Platform",p1p:"AI-personalized shopping experience · 500K active users",
+    p2h:"DataPulse — Analytics Dashboard",p2p:"Real-time reports and AI forecasts · 30+ integrations",
+    p3h:"LearnX — Learning Platform",p3p:"AI-adaptive learning environment · 80K enrolled students",
+    pc_lbl:"How We Work",pc_t:"From Idea to Launch",pc_d:"4 clear phases, guaranteed results every time",
+    pc1h:"Discovery",pc1p:"We analyze your needs and build a precise roadmap",
+    pc2h:"Design",pc2p:"Interactive prototypes and approved UI/UX design",
+    pc3h:"Development",pc3p:"Clean code, weekly updates, continuous reviews",
+    pc4h:"Launch",pc4p:"Full testing, secure deployment, post-launch support",
+    pi_lbl:"Pricing",pi_t:"Plans For Every Size",pi_d:"Choose the right plan — no hidden fees",
+    pl1n:"Starter",pl1d:"For small projects and new ideas",mo:"/Monthly",
+    l1_1:"One mobile app",l1_2:"Free cloud hosting",l1_3:"Support 5 days/week",l1_4:"Monthly performance report",l1_5:"Integrated AI solutions",l1_6:"Dedicated project manager",
+    pl2n:"Professional",pl2d:"For startups and medium projects",popl:"Most Popular ⭐",
+    l2_1:"3 apps (mobile + web)",l2_2:"Advanced cloud hosting",l2_3:"24/7 support",l2_4:"Weekly performance reports",l2_5:"Integrated AI solutions",l2_6:"Dedicated project manager",
+    pl3n:"Enterprise",pl3d:"For large companies and big projects",custom:"Custom Pricing",
+    l3_1:"Unlimited apps",l3_2:"Custom cloud infrastructure",l3_3:"Dedicated 24/7 support",l3_4:"Advanced analytics dashboard",l3_5:"Custom AI & ML solutions",l3_6:"Dedicated project manager",
+    sub:"Subscribe Now",contact_us:"Contact Us",
+    ts_lbl:"Testimonials",ts_t:"What Our Clients Say",
+    t1p:'"Smart Tech completely transformed how our company operates. The app they built increased our sales by 340% in just 6 months."',
+    t1n:"Ahmed Mahmoud",t1r:"Founder of Souqly",
+    t2p:'"A very professional team, they met deadlines and exceeded our expectations. DataPulse has become the foundation of our operational decisions."',
+    t2n:"Sara Al-Ahmadi",t2r:"CEO - TechFlow",
+    t3p:'"The best tech investment we\'ve made. Their AI solutions saved us 60% of team time."',
+    t3n:"Khaled Al-Saeed",t3r:"Director of LearnX",
+    fq_lbl:"FAQ",fq_t:"Have a Question?",
+    q1:"How long does project execution take?",a1:"Execution time ranges from 4 weeks for small projects to 6 months for large ones. We set the exact timeline in the first discovery session.",
+    q2:"Do you provide product warranties?",a2:"Yes, we offer a free 6-month warranty after launch covering bug fixes and security updates.",
+    q3:"Do you work with clients outside Egypt?",a3:"Absolutely! We've worked with clients from 12 countries. We deliver remotely with full efficiency using regular Zoom meetings.",
+    q4:"What payment methods are available?",a4:"We accept bank transfers, credit cards, PayPal, and locally Vodafone Cash. Payment is milestone-based.",
+    q5:"Can I track my project's progress?",a5:"Yes, we provide each client with a dedicated dashboard showing real-time project progress, completed tasks, and upcoming milestones.",
+    ct_lbl:"Contact Us",ct_t:"Let's Build Something Great Together",ct_d:"Have an idea or project? We're ready to listen and build.",
+    c_phone:"Phone",c_email:"Email Address",c_loc:"Location",c_loc_v:"El Ibrahimeyya, Alexandria, Egypt",c_hrs:"Working Hours",c_hrs_v:"Sun – Thu, 9 AM – 6 PM",
+    fl_name:"Full Name",fl_email:"Email Address",fl_phone:"Phone Number",fl_srv:"Service Needed",fl_msg:"Your Message",
+    opt0:"Select service...",opt1:"Website Development",opt2:"Mobile App (iOS / Android)",
+    opt3:"AI Solutions",opt4:"UI/UX Design",opt5:"Cloud Infrastructure",opt6:"Cybersecurity",opt7:"Other",
+    send_btn:"Send Message 🚀",
+    ft_desc:"We build digital products that solve real problems and create lasting impact.",
+    ft1h:"Services",ft2h:"Company",ft3h:"Support",
+    blog:"Blog",jobs:"Careers",priv:"Privacy Policy",terms:"Terms & Conditions",
+    ft_copy:"© 2026 Smart Tech. All rights reserved.",ft_made:"Made with ❤️ in Alexandria",
+    toast_ok:"✅ Message sent! We'll get back to you within 24 hours",toast_err:"⚠️ Please fill in name and email"
+  }
+};
+
+let lang = localStorage.getItem('userLang') || 'ar';
+
+// ── Language ──────────────────────────────────────────────
+function applyLang(){
+  const d = document.getElementById('mainHtml');
+  if(d) {
+      d.lang = lang; 
+      d.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
+
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k=el.getAttribute('data-key');
+    if(!T[lang][k]) return;
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') el.placeholder=T[lang][k];
+    else if(el.tagName==='OPTION') el.text=T[lang][k];
+    else el.textContent=T[lang][k];
+  });
+  
+  // تحديث السيلكت عشان يظهر اللغة الحالية
+  const selectEl = document.getElementById('langSelect');
+  if(selectEl) selectEl.value = lang;
+
+  // تعديل اتجاه الأسهم في الأزرار
+  document.querySelectorAll('.btn-p i.fa-arrow-left,.btn-o i.fa-arrow-left').forEach(i=>{
+    i.style.transform = lang === 'en' ? 'scaleX(-1)' : 'none';
+  });
+}
+
+function changeLang(val) {
+  lang = val;
+  localStorage.setItem('userLang', val);
+  applyLang();
+}
+
+// ── Theme (Dark/Light) ────────────────────────────────────
+function toggleTheme() {
+  const body = document.body;
+  const btnIcon = document.querySelector('#themeBtn i');
+  
+  body.classList.toggle('light-mode');
+  
+  if (body.classList.contains('light-mode')) {
+    if(btnIcon) btnIcon.className = 'fas fa-moon';
+    localStorage.setItem('theme', 'light');
+  } else {
+    if(btnIcon) btnIcon.className = 'fas fa-sun';
+    localStorage.setItem('theme', 'dark');
+  }
+}
+
+// ── Initialization on Load ────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  // تشغيل الثيم المحفوظ
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light-mode');
+    const btnIcon = document.querySelector('#themeBtn i');
+    if(btnIcon) btnIcon.className = 'fas fa-moon';
+  }
+  
+  // تطبيق اللغة المحفوظة
+  applyLang();
+});
+
+// ── Hamburger ─────────────────────────────────
+function toggleMenu(){
+  const h=document.getElementById('ham');
+  const m=document.getElementById('mNav');
+  if(h) h.classList.toggle('open');
+  if(m) m.classList.toggle('open');
+}
+function closeMenu(){
+  const h=document.getElementById('ham');
+  const m=document.getElementById('mNav');
+  if(h) h.classList.remove('open');
+  if(m) m.classList.remove('open');
+}
+
+// ── Header scroll ──────────────────────────────
+window.addEventListener('scroll', () => {
+    const hdr = document.getElementById('hdr');
+    if(hdr) hdr.classList.toggle('sc', scrollY > 50);
+});
+
+// ── Particles ─────────────────────────────────
+(function(){
+  const c=document.getElementById('ptcl');
+  if(!c) return;
+  for(let i=0;i<20;i++){
+    const d=document.createElement('div');d.className='pt';
+    const s=Math.random()*4+1.5;
+    Object.assign(d.style,{
+      width:s+'px',height:s+'px',
+      background:`rgba(${Math.random()>.5?'0,255,156':'0,200,83'},${Math.random()*.5+.1})`,
+      left:Math.random()*100+'%',
+      animationDuration:(Math.random()*14+8)+'s',
+      animationDelay:(Math.random()*12)+'s'
+    });
+    c.appendChild(d);
+  }
+})();
+
+// ── Counters ───────────────────────────────────
+function runCounter(el,t){
+  let c=0,s=t/70;
+  const id=setInterval(()=>{c+=s;if(c>=t){c=t;clearInterval(id)}el.textContent=Math.floor(c);},20);
+}
+let counted=false;
+setTimeout(()=>{if(!counted){counted=true;document.querySelectorAll('[data-target]').forEach(e=>runCounter(e,+e.dataset.target))}},1200);
+
+// ── Intersection Observer ─────────────────────
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')}),{threshold:.1});
+document.querySelectorAll('.fi').forEach(e=>obs.observe(e));
+
+// ── FAQ ────────────────────────────────────────
+function toggleFaq(el){
+  const item=el.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// ── دالة إظهار التنبيهات (كانت ناقصة وضفتها لك) ──────────
+function showToast(msg, color = '#00c853') {
+  let toast = document.createElement('div');
+  toast.textContent = msg;
+  Object.assign(toast.style, {
+    position: 'fixed', bottom: '20px', right: '20px',
+    background: color, color: '#fff', padding: '10px 20px',
+    borderRadius: '8px', zIndex: '9999', transition: '0.5s',
+    boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
+  });
+  document.body.appendChild(toast);
+  setTimeout(() => toast.style.opacity = '0', 2500);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// ── Form ───────────────────────────────────────
+function sendForm() {
+  const n = document.getElementById('f_name').value.trim();
+  const e = document.getElementById('f_email').value.trim();
+  const p = document.getElementById('f_phone').value.trim();
+  const s = document.getElementById('f_srv').value;
+  const m = document.getElementById('f_msg').value.trim();
+
+  if (!n || !e) {
+    showToast(T[lang].toast_err, '#b45309');
+    return;
+  }
+
+  const whatsappNumber = "201285590979"; 
+  let message = `*طلب جديد من الموقع* 🚀%0A%0A`;
+  message += `*الاسم:* ${n}%0A*البريد:* ${e}%0A*الهاتف:* ${p || 'غير محدد'}%0A`;
+  message += `*الخدمة:* ${s || 'غير محدد'}%0A*الرسالة:* ${m || 'بدون نص'}`;
+
+  window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+
+  showToast(T[lang].toast_ok);
+  ['f_name', 'f_email', 'f_phone', 'f_srv', 'f_msg'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+// ── Smooth scroll ──────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+}));
+</script>
+</body>
+</html>
